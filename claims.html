@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claims | FindIT PCU-D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Shown until main.js confirms a signed-in @pcu.edu.ph account -->
+  <div id="auth-gate" class="auth-gate" role="status" aria-live="polite">
+    <p>Checking your account…</p>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+
+      <a class="brand" href="index.html" aria-label="FindIT PCU-D, home">
+        <img class="brand__logo" src="pcu-logo.png" alt="" width="44" height="44">
+
+        <span class="brand__text">
+          <span class="brand__title">FindIT <span class="brand__title-accent">PCU-D</span></span>
+          <span class="brand__university">Philippine Christian University</span>
+          <span class="brand__campus">Dasmariñas Campus · Cavite</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+
+        <!-- Account -->
+        <div class="account-wrap">
+          <button class="account" id="account-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" aria-label="Account menu">
+            <span class="account__avatar" id="account-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="8.5" r="4"/>
+                <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7z"/>
+              </svg>
+            </span>
+            <span class="account__meta">
+              <span class="account__name" id="account-name">Account</span>
+              <span class="account__role" id="account-role"></span>
+            </span>
+            <svg class="account__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <div class="account-menu" id="account-menu" role="menu" hidden>
+            <span class="account-menu__email" id="account-menu-email"></span>
+            <button class="account-menu__item js-sign-out" id="sign-out-btn" type="button" role="menuitem">Sign out</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <main class="content">
+      <div class="page-pad">
+        <h1 class="page-title page-title--flush" id="claims-title">Claims</h1>
+        <p class="muted" id="claims-intro"></p>
+        <p class="form-msg" id="claims-msg" role="status"></p>
+        <div class="claims" id="claims"></div>
+        <p class="empty" id="claims-empty" hidden></p>
+      </div>
+    </main>
+  </div>
+
+
+  <script>
+    // Safety net: if main.js can't load or finish (file missing from the upload, blocked CDN, etc.),
+    // don't leave people stuck on "Checking your account…".
+    setTimeout(function () {
+      var gate = document.getElementById('auth-gate');
+      if (!gate) return;
+      gate.innerHTML = '<div><p>This is taking longer than expected.</p>' +
+        '<p><a href="Login.html">Go to sign in</a></p></div>';
+    }, 6000);
+  </script>
+  <script type="module" src="claims.js"></script>
+
+</body>
+</html>

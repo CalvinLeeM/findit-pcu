@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Report a Lost Item | FindIT PCU-D</title>
+  <title>Post an Item | FindIT PCU-D</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,15 +33,6 @@
       </a>
 
       <div class="header-actions">
-
-        <!-- Notifications -->
-        <button class="icon-btn" type="button" aria-label="Notifications">
-          <svg class="icon-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-          <span class="icon-btn__badge" id="notif-badge" aria-hidden="true" hidden>3</span>
-        </button>
 
         <!-- Account -->
         <div class="account-wrap">
@@ -76,12 +67,17 @@
     <main class="content">
       <div class="page-pad" data-staff-only hidden>
         <a class="back" href="index.html" aria-label="Back to home">&larr;</a>
-        <h1 class="page-title">Report a Lost Item</h1>
-        <p class="muted">Fill in the details of your missing item.</p>
+        <h1 class="page-title" id="form-title">Post an Item</h1>
+        <p class="muted">Post a lost item, or a found item turned over to the office.</p>
 
         <form class="form-card" id="report-form" novalidate>
           <div class="form-main">
             <h2>Item Information</h2>
+            <fieldset class="type-pick">
+              <legend>Is this item lost or found? *</legend>
+              <label><input type="radio" name="type" value="lost" required> Lost <small>Someone is looking for it</small></label>
+              <label><input type="radio" name="type" value="found" required> Found <small>The office has it</small></label>
+            </fieldset>
             <label class="field">Item Name *<input id="name" required maxlength="80" placeholder="e.g. Wallet, Phone, Tumbler"></label>
             <label class="field">Category *
               <select id="category" required>
@@ -91,11 +87,11 @@
               </select>
             </label>
             <label class="field">Description *
-              <textarea id="description" required maxlength="500" rows="5" placeholder="Provide a detailed description of your item..."></textarea>
+              <textarea id="description" required maxlength="500" rows="5" placeholder="Provide a description of the item..."></textarea>
               <span class="count" id="desc-count">0/500</span>
             </label>
-            <label class="field">Date Lost *<input id="date" type="date" required></label>
-            <label class="field">Last Item Location *<input id="location" required maxlength="120" placeholder="e.g. Academic Building, College Building, JHS Building, Gymnasium, Elementary Building"></label>
+            <label class="field"><span id="date-label">Date *</span><input id="date" type="date" required></label>
+            <label class="field"><span id="location-label">Location *</span><input id="location" required maxlength="120" placeholder="e.g. Academic Building, College Building, JHS Building, Gymnasium, Elementary Building"></label>
           </div>
 
           <div class="form-side">
@@ -108,7 +104,7 @@
             </label>
             <div class="tips">
               <strong>Tips for a better report</strong>
-              <ul><li>Be as specific as possible.</li><li>Include unique details (color, brand, marks).</li><li>Upload a clear photo if available.</li></ul>
+              <ul id="tips"><li>Be as specific as possible.</li><li>Include unique details (color, brand, marks).</li><li>Upload a clear photo if available.</li></ul>
             </div>
             <button class="btn btn--primary" id="submit-btn" type="submit">Post Item</button>
             <p class="form-msg" id="form-msg" role="status"></p>

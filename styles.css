@@ -554,3 +554,40 @@ a.nav__item:hover, button.nav__item:hover { background: rgba(255, 255, 255, 0.08
   .form-card { grid-template-columns: 1fr; }
   .latest, .review, .page-pad { padding-left: 1rem; padding-right: 1rem; }
 }
+
+/* ---- Claims, item actions, category filter ---- */
+.cat { padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy-900); font: 0.88rem var(--font); }
+.tabs { flex-wrap: wrap; }
+.tag--returned { background: #475569; }
+.card { display: flex; flex-direction: column; }
+.card__body { flex: 1; }
+.card__actions { flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+.btn-sm { white-space: nowrap; text-align: center; text-decoration: none; }
+.btn-sm:disabled { opacity: 0.6; cursor: wait; }
+.btn-sm--ok { background: #15803d; }
+.btn-sm--claim { background: var(--brand-blue); }
+.btn-sm--plain { background: #eef3fc; color: var(--navy-900); }
+.chip--approved { background: #dcfce7; color: #166534; }
+a.chip { text-decoration: none; }
+#feed-msg { margin: 0 0 1rem; }
+.type-pick { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1rem; padding: 0; border: 0; }
+.type-pick legend { margin-bottom: 0.35rem; padding: 0; font-size: 0.85rem; font-weight: 600; }
+.type-pick label { flex: 1 1 180px; padding: 0.65rem 0.8rem; border: 1px solid #d5deee; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.type-pick label:has(:checked) { border-color: var(--brand-blue); background: #eaf1fd; }
+.type-pick small { display: block; margin-left: 1.4rem; font-weight: 400; color: var(--slate-500); }
+.claim-dialog { width: min(92vw, 480px); padding: 1.5rem; border: 0; border-radius: 16px; color: var(--navy-900); }
+.claim-dialog::backdrop { background: rgba(10, 24, 56, 0.55); }
+.claim-dialog h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+.dialog-actions { display: flex; gap: 0.6rem; }
+.dialog-actions .btn { flex: 1; width: auto; }
+.btn--plain { background: #eef3fc; color: var(--navy-900); cursor: pointer; font-family: var(--font); }
+.page-title--flush { margin-left: 0; }
+.claims { display: grid; gap: 1rem; }
+.claim { padding: 1rem 1.2rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-wrap: anywhere; }
+.claim__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.claim h2 { margin: 0; font-size: 1.02rem; }
+.claim p { margin: 0.4rem 0 0; font-size: 0.88rem; white-space: pre-wrap; }
+.claim .chip { margin: 0; }
+.claim .field { margin: 0.8rem 0 0; }
+.claim .card__actions { max-width: 420px; }
+@media (max-width: 900px) { .dialog-actions { flex-direction: column-reverse; } }

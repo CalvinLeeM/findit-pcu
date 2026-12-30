@@ -34,15 +34,6 @@
 
       <div class="header-actions">
 
-        <!-- Notifications -->
-        <button class="icon-btn" type="button" aria-label="Notifications">
-          <svg class="icon-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-          <span class="icon-btn__badge" id="notif-badge" aria-hidden="true" hidden>3</span>
-        </button>
-
         <!-- Account -->
         <div class="account-wrap">
           <button class="account" id="account-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" aria-label="Account menu">
@@ -78,10 +69,10 @@
       <div class="hero__inner">
         <h1 class="hero__title" id="hero-title">FindIT PCU-D</h1>
         <p class="hero__subtitle">A Smart Lost and Found Management Solution</p>
-        <p class="hero__text">Report, search, and recover your lost belongings easily.</p>
+        <p class="hero__text">Search for your lost belongings and claim them easily.</p>
 
         <div class="hero__actions">
-          <a class="btn btn--light" href="report.html" data-staff-only hidden>Report Lost Item</a>
+          <a class="btn btn--light" href="report.html" data-staff-only hidden>Post an Item</a>
           <a class="btn btn--outline" href="#found">Browse Found Items</a>
         </div>
       </div>
@@ -94,14 +85,37 @@
             <button type="button" data-tab="all" aria-selected="true">All</button>
             <button type="button" data-tab="lost" aria-selected="false">Lost Items</button>
             <button type="button" data-tab="found" aria-selected="false">Found Items</button>
+            <button type="button" data-tab="returned" aria-selected="false">Returned</button>
           </div>
+          <select class="cat" id="category" aria-label="Filter by category"><option value="">All categories</option></select>
           <input class="search" id="search" type="search" placeholder="Search for items, locations, or keywords..." aria-label="Search items">
         </div>
+        <p class="form-msg" id="feed-msg" role="status" hidden></p>
         <div class="feed" id="feed"></div>
         <p class="empty" id="feed-empty" hidden>No items posted yet. Items posted by the LFO will show up here.</p>
       </section>
     </main>
   </div>
+
+  <!-- ===== Claim form ===== -->
+  <dialog class="claim-dialog" id="claim-dialog" aria-labelledby="claim-title">
+    <form id="claim-form">
+      <h2 id="claim-title">Claim this item</h2>
+      <p class="muted" id="claim-item"></p>
+      <label class="field">How can you prove it is yours? *
+        <textarea id="claim-proof" required minlength="10" maxlength="1000" rows="5" placeholder="Describe details that are not in the post: contents, marks, scratches, where and when you lost it..."></textarea>
+      </label>
+      <label class="field">Contact number or Messenger (optional)
+        <input id="claim-contact" maxlength="120">
+      </label>
+      <p class="muted small">Only you and the Lost and Found Office can see this. Bring your school ID when you pick up the item.</p>
+      <p class="form-msg" id="claim-msg" role="status"></p>
+      <div class="dialog-actions">
+        <button class="btn btn--plain" id="claim-cancel" type="button">Cancel</button>
+        <button class="btn btn--primary" id="claim-submit" type="submit">Submit claim</button>
+      </div>
+    </form>
+  </dialog>
 
 
   <script>
