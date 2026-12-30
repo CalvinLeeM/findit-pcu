@@ -13,7 +13,8 @@ const el = {
   signOut: $('#sign-out-btn')
 };
 
-const ROLE_LABELS = { admin: 'Admin', lfo: 'LFO Staff', student: 'PCU Student' };
+// Teachers are stored as 'lfo' in the profiles table (the database rules use that name).
+const ROLE_LABELS = { admin: 'Admin', lfo: 'Teacher', student: 'PCU Student' };
 
 const toLogin = (query = '') => window.location.replace(PAGES.login + query);
 const bounce = query => { toLogin(query); return null; };

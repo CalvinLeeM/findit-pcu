@@ -1,4 +1,4 @@
-// Home page: feed of items posted by the LFO.
+// Home page: feed of items posted by the faculty.
 import { supabase } from './supabase-client.js';
 import { ready, markActive, refreshClaimBadge } from './main.js';
 import { el, button, photoOk, fmt, errorText } from './ui.js';
@@ -73,7 +73,7 @@ function start({ role }) {
   function emptyText(searching) {
     if (searching) return 'No items match. Try other words, another category or another tab.';
     if (tab !== 'all' && reports.length) return `No ${tab} items posted yet.`;
-    return 'No items posted yet. Items posted by the LFO will show up here.';
+    return 'No items posted yet. Items posted by the faculty will show up here.';
   }
 
   function render() {
@@ -150,7 +150,7 @@ function start({ role }) {
     if (error) await loadMyClaims(); // already claimed, e.g. in another tab
     else myClaims.set(r.id, 'Pending');
     dialog.close();
-    say(error ? `You already have a claim for "${r.item_name}".` : `Claim sent for "${r.item_name}". Check My Claims for the office's answer.`);
+    say(error ? `You already have a claim for "${r.item_name}".` : `Claim sent for "${r.item_name}". Check My Claims for the faculty's answer.`);
     render();
   });
 

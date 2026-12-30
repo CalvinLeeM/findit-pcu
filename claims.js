@@ -1,4 +1,4 @@
-// Claims page. Students see their own claims; LFO/admin review everyone's.
+// Claims page. Students see their own claims; teachers/admin review everyone's.
 import { supabase } from './supabase-client.js';
 import { ready, refreshClaimBadge } from './main.js';
 import { el, button, fmt, errorText } from './ui.js';
@@ -15,7 +15,7 @@ function start({ user, role }) {
   $('#claims-title').textContent = staff ? 'Claims' : 'My Claims';
   $('#claims-intro').textContent = staff
     ? 'Compare what the student wrote with the actual item before you approve.'
-    : 'Track the items you have claimed. The Lost and Found Office reviews each claim.';
+    : 'Track the items you have claimed. The faculty reviews each claim.';
 
   const say = (text, bad = false) => {
     msg.textContent = text;
@@ -58,8 +58,8 @@ function start({ user, role }) {
     box.append(el('p', '', `${staff ? 'Proof given' : 'Your proof'}: ${c.proof}`), el('p', 'card__meta', `Sent ${fmt(c.created_at)}`));
 
     if (!staff) {
-      if (c.staff_note) box.append(el('p', '', `Note from the office: ${c.staff_note}`));
-      if (c.status === 'Approved' && !item?.returned_at) box.append(el('p', '', 'Go to the Lost and Found Office with your school ID to pick it up.'));
+      if (c.staff_note) box.append(el('p', '', `Note from the faculty: ${c.staff_note}`));
+      if (c.status === 'Approved' && !item?.returned_at) box.append(el('p', '', 'See the faculty and bring your school ID to pick it up.'));
       return box;
     }
 
