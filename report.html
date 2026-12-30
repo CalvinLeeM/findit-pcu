@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a Lost Item | FindIT PCU-D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Shown until main.js confirms a signed-in @pcu.edu.ph account -->
+  <div id="auth-gate" class="auth-gate" role="status" aria-live="polite">
+    <p>Checking your account…</p>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+
+      <a class="brand" href="index.html" aria-label="FindIT PCU-D, home">
+        <img class="brand__logo" src="pcu-logo.png" alt="" width="44" height="44">
+
+        <span class="brand__text">
+          <span class="brand__title">FindIT <span class="brand__title-accent">PCU-D</span></span>
+          <span class="brand__university">Philippine Christian University</span>
+          <span class="brand__campus">Dasmariñas Campus · Cavite</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+
+        <!-- Notifications -->
+        <button class="icon-btn" type="button" aria-label="Notifications">
+          <svg class="icon-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="icon-btn__badge" id="notif-badge" aria-hidden="true" hidden>3</span>
+        </button>
+
+        <!-- Account -->
+        <div class="account-wrap">
+          <button class="account" id="account-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" aria-label="Account menu">
+            <span class="account__avatar" id="account-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="8.5" r="4"/>
+                <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7z"/>
+              </svg>
+            </span>
+            <span class="account__meta">
+              <span class="account__name" id="account-name">Account</span>
+              <span class="account__role" id="account-role"></span>
+            </span>
+            <svg class="account__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <div class="account-menu" id="account-menu" role="menu" hidden>
+            <span class="account-menu__email" id="account-menu-email"></span>
+            <button class="account-menu__item js-sign-out" id="sign-out-btn" type="button" role="menuitem">Sign out</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <main class="content">
+      <div class="page-pad" data-staff-only hidden>
+        <a class="back" href="index.html" aria-label="Back to home">&larr;</a>
+        <h1 class="page-title">Report a Lost Item</h1>
+        <p class="muted">Fill in the details of your missing item.</p>
+
+        <form class="form-card" id="report-form" novalidate>
+          <div class="form-main">
+            <h2>Item Information</h2>
+            <label class="field">Item Name *<input id="name" required maxlength="80" placeholder="e.g. Wallet, Phone, Tumbler"></label>
+            <label class="field">Category *
+              <select id="category" required>
+                <option value="">Select a category</option>
+                <option>Bags &amp; Wallets</option><option>Electronics</option><option>IDs &amp; Cards</option>
+                <option>Keys</option><option>Clothing</option><option>Books &amp; School Supplies</option><option>Others</option>
+              </select>
+            </label>
+            <label class="field">Description *
+              <textarea id="description" required maxlength="500" rows="5" placeholder="Provide a detailed description of your item..."></textarea>
+              <span class="count" id="desc-count">0/500</span>
+            </label>
+            <label class="field">Date Lost *<input id="date" type="date" required></label>
+            <label class="field">Last Item Location *<input id="location" required maxlength="120" placeholder="e.g. Academic Building, College Building, JHS Building, Gymnasium, Elementary Building"></label>
+          </div>
+
+          <div class="form-side">
+            <h2>Item Image <small>(Optional)</small></h2>
+            <label class="dropzone" id="dropzone" for="photo">
+              <img id="preview" alt="Selected photo preview" hidden>
+              <strong>Click to upload or drag and drop</strong>
+              <span>PNG, JPG or GIF (max 5 MB)</span>
+              <input id="photo" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+            </label>
+            <div class="tips">
+              <strong>Tips for a better report</strong>
+              <ul><li>Be as specific as possible.</li><li>Include unique details (color, brand, marks).</li><li>Upload a clear photo if available.</li></ul>
+            </div>
+            <button class="btn btn--primary" id="submit-btn" type="submit">Post Item</button>
+            <p class="form-msg" id="form-msg" role="status"></p>
+            <p class="muted small">Posted items are visible to all students right away.</p>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+
+  <script>
+    // Safety net: if main.js can't load or finish (file missing from the upload, blocked CDN, etc.),
+    // don't leave people stuck on "Checking your account…".
+    setTimeout(function () {
+      var gate = document.getElementById('auth-gate');
+      if (!gate) return;
+      gate.innerHTML = '<div><p>This is taking longer than expected.</p>' +
+        '<p><a href="Login.html">Go to sign in</a></p></div>';
+    }, 6000);
+  </script>
+  <script type="module" src="report.js"></script>
+
+</body>
+</html>
